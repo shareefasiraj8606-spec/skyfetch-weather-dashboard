@@ -1,11 +1,37 @@
 // Your OpenWeatherMap API Key
-const API_KEY = 'c25c7428c9c0b5a017a3cfbe05ef6dd6';  // Replace with your actual API key
-const API_URL = 'https://api.openweathermap.org/data/2.5/weather';
+
+function Weather(){
+this.API_KEY = 'c25c7428c9c0b5a017a3cfbe05ef6dd6';  // Replace with your actual API key
+this.API_URL = 'https://api.openweathermap.org/data/2.5/weather';
 
 /* PART 2: UI ELEMENT REFERENCES*/
-const searchBtn = document.getElementById('search-btn');
-const cityInput = document.getElementById('city-input');
-const displayArea = document.getElementById('weather-display');
+this.searchBtn = document.getElementById('search-btn');
+this.cityInput = document.getElementById('city-input');
+this.displayArea = document.getElementById('weather-display');
+
+this.init();
+}
+
+
+Weather.prototype.init = function(){
+ this.searchBtn.addEventListener('click', this.handleSearch.bind(this));
+    
+    this.cityInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') this.handleSearch();
+    });
+
+    this.showWelcome();
+}
+
+Weather.prototype.showWelcome = function() {
+    this.displayArea.innerHTML = `
+        <div class="welcome-message">
+            <p>Enter a city name to see current weather and 5-day forecast!</p>
+        </div>
+    `;
+};
+
+
 
 /* PART 2: REFACTORED FETCH FUNCTION (Async/Await)*/
 async function getWeather(city) {
@@ -83,17 +109,9 @@ function showError(message) {
     `;
 }
 
-/* PART 2: EVENT LISTENERS*/
 
-searchBtn.addEventListener('click', () => {
-    handleSearch();
-});
 
-cityInput.addEventListener('keypress', (event) => {
-    if (event.key === 'Enter') {
-        handleSearch();
-    }
-});
+
 
 function handleSearch() {
     const city = cityInput.value.trim();
@@ -111,3 +129,7 @@ function handleSearch() {
     getWeather(city);
     cityInput.value = ''; // Clear input after search
 }
+
+
+
+
